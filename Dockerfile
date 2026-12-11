@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.22.0
 FROM golangci/golangci-lint:v2.12.2 AS golangci-lint
-FROM registry.suse.com/bci/golang:1.25 AS base
+FROM registry.suse.com/bci/golang:1.26 AS base
 
 ARG TARGETARCH
 ARG http_proxy

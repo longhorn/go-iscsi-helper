@@ -53,3 +53,19 @@ func TestNewDeviceWithOptions(t *testing.T) {
 		})
 	}
 }
+
+// TestInitScsiDevice checks that initScsiDevice passes the device options to
+// iscsidev.NewDeviceWithOptions. The invalid family makes that constructor
+// fail before it looks for the iscsid process. When initScsiDevice passes
+// other options than d.options, this test fails.
+func TestInitScsiDevice(t *testing.T) {
+	dev := &LonghornDevice{
+		name:    "volume",
+		size:    4096,
+		options: iscsidev.DeviceOptions{IPFamily: "bogus"},
+	}
+	err := dev.initScsiDevice()
+	if err == nil || !strings.Contains(err.Error(), `invalid IP family "bogus"`) || dev.scsiDevice != nil {
+		t.Fatalf("SCSI device/error = %v/%v, want an invalid IP family error", dev.scsiDevice, err)
+	}
+}

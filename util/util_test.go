@@ -26,6 +26,7 @@ func TestGetIPToHostByFamily(t *testing.T) {
 		{name: "ipv4 without POD_IP", family: lhnet.IPFamilyIPv4, wantErr: true},
 		{name: "ipv6 without POD_IP", family: lhnet.IPFamilyIPv6, wantErr: true},
 		{name: "ipv4 with invalid POD_IP", family: lhnet.IPFamilyIPv4, podIP: "invalid", wantErr: true},
+		{name: "ipv6 with ipv4 POD_IP", family: lhnet.IPFamilyIPv6, podIP: "192.0.2.10", wantErr: true},
 		{name: "invalid family", family: lhnet.IPFamily("bogus"), podIP: "192.0.2.10", wantErr: true},
 	}
 	for _, tt := range tests {
